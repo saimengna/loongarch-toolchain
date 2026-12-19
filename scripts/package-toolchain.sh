@@ -131,9 +131,9 @@ for notice in LICENSE LICENSE.LGPL-2.1 LICENSE.GPL-2.0 THIRD_PARTY_NOTICES.md; d
 done
 rm -f "$PREFIX/SOURCES.lock"
 
-if [[ -x "$(dirname "$0")/../.github/dedup-dir.sh" ]]; then
-  "$(dirname "$0")/../.github/dedup-dir.sh" "$PREFIX" ||
-    echo "警告: dedup-dir 返回非零，归档可能没有去重" >&2
+if [[ -f "$REPO_ROOT/.github/dedup-files.py" ]]; then
+  python3 "$REPO_ROOT/.github/dedup-files.py" "$PREFIX" ||
+    echo "警告: dedup-files 返回非零，归档可能没有去重" >&2
 fi
 
 normalize_internal_symlinks

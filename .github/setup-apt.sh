@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# install OS prerequisites
+# Install system dependencies required to build the LoongArch toolchain
 apt update
 apt install -y autoconf automake autotools-dev curl python3 python3-pip \
             python3-tomli libmpc-dev libmpfr-dev libgmp-dev gawk \

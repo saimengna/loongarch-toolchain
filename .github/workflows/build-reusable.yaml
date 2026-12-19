@@ -195,7 +195,30 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Free runner disk space
-        run: sudo ./.github/cleanup-rootfs.sh
+        run: |
+          echo "Disk usage before cleanup:" && df -h /
+          sudo apt-get purge -y \
+            firefox google-chrome-stable microsoft-edge-stable \
+            php-pear ruby-full '^aspnetcore-.*' '^dotnet-.*' 'powershell*' || true
+          sudo apt-get autoremove --purge -y
+          sudo apt-get clean
+          sudo rm -rf \
+            /opt/hostedtoolcache \
+            /usr/local/.ghcup \
+            /usr/share/swift \
+            /usr/local/lib/android \
+            /usr/local/share/edge_driver \
+            /usr/local/share/gecko_driver \
+            /usr/local/share/chromedriver-linux64 \
+            /usr/local/share/chromium \
+            /home/linuxbrew \
+            /usr/local/share/vcpkg \
+            /usr/share/kotlinc \
+            /usr/local/bin/minikube
+          if command -v docker >/dev/null 2>&1; then
+            sudo docker image prune --all --force || true
+          fi
+          echo "Disk usage after cleanup:" && df -h /
 
       - name: Generate cache key
         id: keygen
@@ -307,7 +330,30 @@ jobs:
           echo "host-arch=$host_arch" >> "$GITHUB_OUTPUT"
 
       - name: Free runner disk space
-        run: sudo ./.github/cleanup-rootfs.sh
+        run: |
+          echo "Disk usage before cleanup:" && df -h /
+          sudo apt-get purge -y \
+            firefox google-chrome-stable microsoft-edge-stable \
+            php-pear ruby-full '^aspnetcore-.*' '^dotnet-.*' 'powershell*' || true
+          sudo apt-get autoremove --purge -y
+          sudo apt-get clean
+          sudo rm -rf \
+            /opt/hostedtoolcache \
+            /usr/local/.ghcup \
+            /usr/share/swift \
+            /usr/local/lib/android \
+            /usr/local/share/edge_driver \
+            /usr/local/share/gecko_driver \
+            /usr/local/share/chromedriver-linux64 \
+            /usr/local/share/chromium \
+            /home/linuxbrew \
+            /usr/local/share/vcpkg \
+            /usr/share/kotlinc \
+            /usr/local/bin/minikube
+          if command -v docker >/dev/null 2>&1; then
+            sudo docker image prune --all --force || true
+          fi
+          echo "Disk usage after cleanup:" && df -h /
 
       - name: Configure swap
         shell: bash
